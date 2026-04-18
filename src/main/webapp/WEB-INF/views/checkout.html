@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Step 3 - Checkout</title>
+</head>
+<body>
+
+<span th:if="${success}" th:text="${success}"></span>
+
+<h2>Xác nhận thanh toán</h2>
+
+<a href="?lang=en">english</a> &nbsp;|&nbsp;
+<a href="?lang=vi">vietnamese</a>
+
+
+<p>Tên: <span th:text="${order.customerName}"></span></p>
+<p>SĐT: <span th:text="${order.phone}"></span></p>
+<p>Địa chỉ: <span th:text="${order.address}"></span></p>
+<p>Voucher: <span th:text="${order.voucherCode}"></span></p>
+
+<form th:action="@{/order/checkout}" method="post">
+  <button type="submit" th:text="#{buy}"></button>
+</form>
+
+</body>
+</html>

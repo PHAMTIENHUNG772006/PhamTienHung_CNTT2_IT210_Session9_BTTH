@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Step 2 - Voucher</title>
+</head>
+<body>
+
+<h2>Chọn Voucher</h2>
+
+<form th:action="@{/order/voucher}" th:object="${order}" method="post">
+  Mã voucher:
+  <input type="text" th:field="*{voucherCode}"/><br><br>
+
+  <button type="submit">Tiếp tục</button>
+</form>
+
+</body>
+</html>
